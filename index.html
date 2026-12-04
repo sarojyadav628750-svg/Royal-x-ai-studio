@@ -1,127 +1,41 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROYAL X AI STUDIO 👑</title>
+<title>ROYAL X AI STUDIO</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#0f0f1a;color:white;padding:15px}
-.header{text-align:center;padding:20px;background:linear-gradient(135deg,#ff0066,#7b00ff);border-radius:20px;margin-bottom:15px}
-.header h1{font-size:28px}
-.header p{opacity:.9;margin-top:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:15px}
-.card{background:#1e1e2e;padding:20px;border-radius:18px;text-align:center;cursor:pointer;border:2px solid #333}
-.card:active{transform:scale(.97)}
-.card span{font-size:35px;display:block}
-.card h3{margin:8px 0 4px}
-.card p{font-size:12px;color:#aaa}
-.section{display:none;background:#1e1e2e;padding:18px;border-radius:20px;margin-bottom:15px}
-.section.active{display:block}
-input,select,textarea{width:100%;padding:12px;margin:7px 0;background:#2a2a3a;border:1px solid #444;color:white;border-radius:10px;font-size:15px}
-button{width:100%;padding:13px;background:linear-gradient(90deg,#ff0066,#7b00ff);color:white;border:none;border-radius:12px;font-weight:bold;font-size:16px;margin-top:8px;cursor:pointer}
-.back{background:#333;margin-bottom:10px}
-.char-card{background:#2a2a3a;padding:14px;border-radius:14px;margin:10px 0;border-left:4px solid #ffcc00}
-.char-card b{font-size:18px}
-.movie-card{background:linear-gradient(135deg,#2a0a2a,#1a1a3a);padding:16px;border-radius:14px;margin:10px 0;border:1px solid #ff0066}
-.scene{background:#111;padding:12px;border-radius:10px;margin:8px 0;font-size:14px;line-height:1.6}
-.del{width:auto;padding:5px 12px;background:#ff3333;font-size:12px;margin-top:8px}
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial}
+header{padding:25px;background:#17130c;border-bottom:2px solid #d4a83f}
+h1{color:#e7bd59;margin:0;font-size:27px}
+header p{color:#bbb}
+main{padding:20px}
+h2{color:#e7bd59}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:#1b1b1b;border:1px solid #66501f;border-radius:12px;padding:17px}
+.card h3{color:#e7bd59}
+.card p{color:#bbb;font-size:13px}
+button{background:#d4a83f;color:#111;border:0;padding:10px;border-radius:7px;font-weight:bold}
+footer{text-align:center;color:#777;padding:25px}
 </style>
 </head>
 <body>
-
-<div class="header">
-<h1>👑 ROYAL X AI STUDIO</h1>
-<p>Apni Movie Banao - Hero, Villain, Duniya, Sab Kuch!</p>
-</div>
-
-<!-- DASHBOARD -->
-<div id="home">
+<header>
+<h1>ROYAL X AI STUDIO</h1>
+<p>PRIVATE AI FILM PRODUCTION PLATFORM</p>
+</header>
+<main>
+<h2>Production Dashboard</h2>
 <div class="grid">
-<div class="card" onclick="openSec('lab')"><span>🧑</span><h3>Character Lab</h3><p>Hero / Villain Banao</p></div>
-<div class="card" onclick="openSec('movie')"><span>🎬</span><h3>Movie Maker</h3><p>Apni Movie Banao</p></div>
-<div class="card" onclick="openSec('world')"><span>🌍</span><h3>World Builder</h3><p>Duniya Banao</p></div>
-<div class="card" onclick="openSec('allchar')"><span>⭐</span><h3>Mere Characters</h3><p>Saved Dekho</p></div>
+<div class="card"><h3>Character Lab</h3><p>Create 3D characters</p><button>Open</button></div>
+<div class="card"><h3>World Builder</h3><p>Create cartoon worlds</p><button>Open</button></div>
+<div class="card"><h3>Animation Studio</h3><p>Character animation</p><button>Open</button></div>
+<div class="card"><h3>VFX Studio</h3><p>Cinematic visual effects</p><button>Open</button></div>
+<div class="card"><h3>Virtual Camera</h3><p>Camera and scenes</p><button>Open</button></div>
+<div class="card"><h3>Film Editor</h3><p>Movie production</p><button>Open</button></div>
 </div>
-<div style="background:#1e1e2e;padding:15px;border-radius:15px;text-align:center">
-<h3>🔥 Aaj Ka Idea</h3><p style="color:#ccc;margin-top:5px">Super Brain vs Fruit King - Fruit City me Jung!</p>
-</div>
-</div>
-
-<!-- CHARACTER LAB -->
-<div id="lab" class="section">
-<button class="back" onclick="goHome()">⬅ Back</button>
-<h2>🧑 Character Lab</h2>
-<input id="cName" placeholder="Character Ka Naam - Ex: Super Brain">
-<input id="cPower" placeholder="Power - Ex: Mind Blast">
-<select id="cType"><option>🦸 Hero</option><option>😈 Villain</option><option>😂 Comedy</option></select>
-<textarea id="cLook" placeholder="Dikhne me kaisa hai? Ex: Pink Brain, Black Jacket"></textarea>
-<button onclick="saveChar()">CHARACTER SAVE KARO</button>
-<div id="charList"></div>
-</div>
-
-<!-- MOVIE MAKER -->
-<div id="movie" class="section">
-<button class="back" onclick="goHome()">⬅ Back</button>
-<h2>🎬 Movie Maker</h2>
-<input id="mTitle" placeholder="Movie Ka Naam - Ex: Super Brain vs Fruit King">
-<select id="mHero"><option>Hero Chuno</option></select>
-<select id="mVillain"><option>Villain Chuno</option></select>
-<input id="mPlace" placeholder="Jagah - Ex: Fruit City">
-<textarea id="mStory" placeholder="Story kya hai? Ex: Fruit King ne saare fruits chura liye..."></textarea>
-<button onclick="makeMovie()">🎬 MOVIE BANAO</button>
-<div id="movieList"></div>
-</div>
-
-<!-- WORLD BUILDER -->
-<div id="world" class="section">
-<button class="back" onclick="goHome()">⬅ Back</button>
-<h2>🌍 World Builder</h2>
-<input id="wName" placeholder="Duniya Ka Naam - Ex: Fruit City">
-<input id="wRule" placeholder="Duniya Ka Rule - Ex: Yaha sab fruits bolte hai">
-<button onclick="saveWorld()">DUNIYA SAVE KARO</button>
-<div id="worldList"></div>
-</div>
-
-<!-- ALL CHARACTERS -->
-<div id="allchar" class="section">
-<button class="back" onclick="goHome()">⬅ Back</button>
-<h2>⭐ Mere Characters</h2>
-<div id="allCharList"></div>
-</div>
-
-<script>
-let chars = JSON.parse(localStorage.getItem('royal_chars')||'[]');
-let movies = JSON.parse(localStorage.getItem('royal_movies')||'[]');
-let worlds = JSON.parse(localStorage.getItem('royal_worlds')||'[]');
-if(chars.length==0){chars=[{name:'Super Brain',power:'Mind Blast',type:'🦸 Hero',look:'Pink Brain, Black Jacket, Gold Crown'},{name:'Fruit King',power:'Fruit Bomb',type:'😈 Villain',look:'Red Apple Face, Green Cape, Gussa Face'}];saveAll();}
-
-function openSec(id){document.getElementById('home').style.display='none';document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');renderAll();window.scrollTo(0,0);}
-function goHome(){document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));document.getElementById('home').style.display='block';}
-function saveAll(){localStorage.setItem('royal_chars',JSON.stringify(chars));localStorage.setItem('royal_movies',JSON.stringify(movies));localStorage.setItem('royal_worlds',JSON.stringify(worlds));}
-function saveChar(){let n=document.getElementById('cName').value;let p=document.getElementById('cPower').value;let t=document.getElementById('cType').value;let l=document.getElementById('cLook').value;if(!n){alert('Naam to likho bhai!');return;}chars.push({name:n,power:p,type:t,look:l});saveAll();document.getElementById('cName').value='';document.getElementById('cPower').value='';document.getElementById('cLook').value='';alert('Ho Gaya! '+n+' Save Ho Gaya!');renderAll();}
-function saveWorld(){let n=document.getElementById('wName').value;let r=document.getElementById('wRule').value;if(!n){alert('Duniya ka naam likho!');return;}worlds.push({name:n,rule:r});saveAll();alert('Duniya Ban Gayi!');renderAll();}
-function makeMovie(){let title=document.getElementById('mTitle').value||'Meri Movie';let hero=document.getElementById('mHero').value;let villain=document.getElementById('mVillain').value;let place=document.getElementById('mPlace').value||'Fruit City';let story=document.getElementById('mStory').value||'Ek din achanak...';let full=`🎬 ${title}\n\n📍 JAGAH: ${place}\n\n🦸 HERO: ${hero}\n😈 VILLAIN: ${villain}\n\n📖 STORY:\n${story}\n\n🎥 SCENE 1: ${place} me subah hoti hai, sab khush hai.\n🎥 SCENE 2: ${villain} aata hai aur hungama karta hai!\n🎥 SCENE 3: ${hero} aata hai, zabardast fight hoti hai!\n🎥 SCENE 4: ${hero} jeet jata hai, sab khush! THE END 👑`;movies.push({title:title,hero:hero,villain:villain,place:place,story:full});saveAll();alert('MOVIE BAN GAYI! 🎬');renderAll();}
-function renderAll(){
-let h='';chars.forEach((c,i)=>{h+=`<div class="char-card"><b>👑 ${c.name}</b> - ${c.type}<br>⚡ Power: ${c.power}<br>👀 Look: ${c.look}<br><button class="del" onclick="delChar(${i})">Delete</button></div>`;});document.getElementById('charList').innerHTML=h||'Abhi koi character nahi';document.getElementById('allCharList').innerHTML=h||'Abhi koi character nahi';
-let mh='<option>Hero Chuno</option>';let mv='<option>Villain Chuno</option>';chars.forEach(c=>{if(c.type.includes('Hero'))mh+=`<option>${c.name}</option>`;if(c.type.includes('Villain'))mv+=`<option>${c.name}</option>`;});document.getElementById('mHero').innerHTML=mh;document.getElementById('mVillain').innerHTML=mv;
-let m='';movies.forEach((mo,i)=>{m+=`<div class="movie-card"><h3>🎬 ${mo.title}</h3><p>🦸 ${mo.hero} VS 😈 ${mo.villain} | 📍 ${mo.place}</p><div class="scene">${mo.story.replace(/\n/g,'<br>')}</div><button class="del" onclick="delMovie(${i})">Delete Movie</button></div>`;});document.getElementById('movieList').innerHTML=m||'Abhi koi movie nahi - Pehli movie banao!';
-let w='';worlds.forEach((wo,i)=>{w+=`<div class="char-card"><b>🌍 ${wo.name}</b><br>📜 Rule: ${wo.rule}<br><button class="del" onclick="delWorld(${i})">Delete</button></div>`;});document.getElementById('worldList').innerHTML=w||'Abhi koi duniya nahi';
-}
-function delChar(i){chars.splice(i,1);saveAll();renderAll();}
-function delMovie(i){movies.splice(i,1);saveAll();renderAll();}
-function delWorld(i){worlds.splice(i,1);saveAll();renderAll();}
-renderAll();
-</script><script>
-document.addEventListener('click', function(e){
-  let card = e.target.closest('div');
-  if(card && card.innerText.includes('Meri nayi movie')){
-    alert('Movie Khul Gayi: Meri nayi movie\n\nAb isme Scenes banayenge!');
-  }
-  if(card && card.innerText.includes('Brain Vs Fruit War')){
-    alert('Movie Khul Gayi: Brain Vs Fruit War\n\nHero: Super Brain\nVillain: Fruit King\n8 Scenes Ready Hai!');
-  }
-});
-</script>
+</main>
+<footer>ROYAL X AI STUDIO © 2026</footer>
 </body>
 </html>
