@@ -1,0 +1,94 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL X - Character Lab</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:20px;background:#17130c;border-bottom:2px solid #c9a044}
+h1{color:#e6bd60;font-size:23px;margin:0}
+main{padding:18px;max-width:650px;margin:auto}
+h2{color:#e6bd60}
+label{display:block;margin-top:17px;margin-bottom:7px}
+input,select,textarea{width:100%;padding:13px;background:#202020;color:white;border:1px solid #66501f;border-radius:8px}
+button{background:#d5aa4b;color:#111;border:0;padding:13px;border-radius:8px;font-weight:bold;margin-top:18px;width:100%}
+.card{background:#181818;border:1px solid #66501f;padding:16px;border-radius:12px;margin-top:18px}
+#result{white-space:pre-wrap;color:#e6bd60}
+</style>
+</head>
+<body>
+<header>
+<h1>ROYAL X AI STUDIO</h1>
+<p>CHARACTER LAB | CREATE YOUR HERO</p>
+</header>
+<main>
+<h2>Character Creator</h2>
+
+<label>Character Name</label>
+<input id="name" placeholder="Enter character name">
+
+<label>Character Type</label>
+<select id="type">
+<option>3D Cartoon</option>
+<option>Cinematic Realistic</option>
+<option>Anime</option>
+<option>Fantasy</option>
+<option>Superhero</option>
+</select>
+
+<label>Gender</label>
+<select id="gender">
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<label>Age of Character</label>
+<input id="age" type="number" placeholder="Example: 25">
+
+<label>Appearance and Clothing</label>
+<textarea id="look" rows="4" placeholder="Describe face, hairstyle, clothes and colors"></textarea>
+
+<label>Character Personality</label>
+<textarea id="personality" rows="3" placeholder="Brave, intelligent, funny..."></textarea>
+
+<label>Special Powers or Skills</label>
+<textarea id="powers" rows="3" placeholder="Describe fictional abilities"></textarea>
+
+<button onclick="createCharacter()">CREATE CHARACTER PROFILE</button>
+
+<div class="card">
+<h2>Character Profile</h2>
+<div id="result">Your character profile will appear here.</div>
+<button onclick="copyProfile()">COPY PROFILE</button>
+</div>
+</main>
+
+<script>
+function createCharacter(){
+const name=document.getElementById('name').value.trim();
+if(!name){alert('Please enter character name');return;}
+const data={
+Name:name,
+Type:document.getElementById('type').value,
+Gender:document.getElementById('gender').value,
+Age:document.getElementById('age').value,
+Appearance:document.getElementById('look').value,
+Personality:document.getElementById('personality').value,
+Powers:document.getElementById('powers').value
+};
+document.getElementById('result').textContent=
+Object.entries(data).map(([k,v])=>k+': '+(v||'Not specified')).join('\n');
+}
+function copyProfile(){
+const text=document.getElementById('result').textContent;
+if(navigator.clipboard){
+navigator.clipboard.writeText(text).then(()=>alert('Profile copied!'));
+}else{alert('Please select and copy the profile text.');}
+}
+</script>
+</body>
+</html>
