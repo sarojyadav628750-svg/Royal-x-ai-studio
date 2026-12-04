@@ -1,0 +1,128 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL X - VFX Studio</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;padding:20px}
+h1{color:#d4af37;text-align:center}
+.box{max-width:550px;margin:auto;background:#181818;padding:20px;border:1px solid #d4af37;border-radius:12px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
+button{width:100%;padding:13px;background:#d4af37;border:0;border-radius:6px;font-weight:bold;margin-top:10px}
+.card{background:#292929;padding:14px;margin-top:12px;border-radius:8px}
+a{color:#e5c45c}
+</style>
+</head>
+<body>
+<h1>ROYAL X AI STUDIO</h1>
+<div class="box">
+<h2>⚡ VFX STUDIO</h2>
+<p>Plan cinematic visual effects for your movie.</p>
+
+<label>Project Name</label>
+<input id="project" placeholder="Enter project name">
+
+<label>Choose Visual Effect</label>
+<select id="effect">
+<option>Lightning</option>
+<option>Fire</option>
+<option>Smoke</option>
+<option>Energy Blast</option>
+<option>Magic Aura</option>
+<option>Green Screen</option>
+<option>Portal Effect</option>
+<option>Explosion - Cinematic</option>
+</select>
+
+<label>Effect Intensity</label>
+<select id="intensity">
+<option>Low</option>
+<option>Medium</option>
+<option>High</option>
+</select>
+
+<label>Effect Color</label>
+<select id="color">
+<option>Blue</option>
+<option>Red</option>
+<option>Golden</option>
+<option>Purple</option>
+<option>White</option>
+</select>
+
+<label>Scene Description</label>
+<textarea id="description" placeholder="Describe where and how the effect appears..."></textarea>
+
+<button onclick="saveVFX()">SAVE VFX PROJECT</button>
+<p id="status"></p>
+
+<h2>MY VFX PROJECTS</h2>
+<div id="projects"></div>
+<p><a href="index.html">← Back to Dashboard</a></p>
+</div>
+
+<script>
+function getProjects(){
+try{return JSON.parse(localStorage.getItem("royalXVFX")||"[]")}
+catch(e){return []}
+}
+
+function saveVFX(){
+let name=document.getElementById("project").value.trim();
+if(!name){alert("Enter project name");return;}
+
+let projects=getProjects();
+projects.push({
+id:Date.now(),
+name:name,
+effect:document.getElementById("effect").value,
+intensity:document.getElementById("intensity").value,
+color:document.getElementById("color").value,
+description:document.getElementById("description").value
+});
+
+try{
+localStorage.setItem("royalXVFX",JSON.stringify(projects));
+document.getElementById("status").textContent="VFX Project saved successfully!";
+document.getElementById("project").value="";
+document.getElementById("description").value="";
+showProjects();
+}catch(e){
+document.getElementById("status").textContent="Storage full. Try again.";
+}
+}
+
+function showProjects(){
+let list=document.getElementById("projects");
+list.innerHTML="";
+let projects=getProjects();
+if(!projects.length){list.textContent="No VFX projects yet.";return;}
+
+projects.forEach((p,i)=>{
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("h3");
+title.textContent=p.name;
+let info=document.createElement("p");
+info.textContent=p.effect+" | "+p.intensity+" | "+p.color;
+let desc=document.createElement("p");
+desc.textContent=p.description;
+let del=document.createElement("button");
+del.textContent="DELETE PROJECT";
+del.onclick=()=>{
+if(confirm("Delete this project?")){
+projects.splice(i,1);
+localStorage.setItem("royalXVFX",JSON.stringify(projects));
+showProjects();
+}
+};
+card.append(title,info,desc,del);
+list.appendChild(card);
+});
+}
+showProjects();
+</script>
+</body>
+</html>
