@@ -2,38 +2,76 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ROYAL X AI STUDIO</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial}
-header{padding:25px;background:#17130c;border-bottom:2px solid #d4a83f}
-h1{color:#e7bd59;margin:0;font-size:27px}
+body{margin:0;background:#090909;color:white;font-family:Arial}
+header{padding:25px;background:#17130c;border-bottom:2px solid #d5aa4b}
+h1{color:#e7bd59;margin:0}
 header p{color:#bbb}
-main{padding:20px}
+main{padding:20px;max-width:850px;margin:auto}
 h2{color:#e7bd59}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#1b1b1b;border:1px solid #66501f;border-radius:12px;padding:17px}
+.card{background:#1b1b1b;border:1px solid #66501f;border-radius:12px;padding:18px}
 .card h3{color:#e7bd59}
 .card p{color:#bbb;font-size:13px}
-button{background:#d4a83f;color:#111;border:0;padding:10px;border-radius:7px;font-weight:bold}
+a{display:inline-block;background:#d5aa4b;color:#111;padding:10px 13px;border-radius:7px;text-decoration:none;font-weight:bold;font-size:13px}
 footer{text-align:center;color:#777;padding:25px}
+@media(max-width:450px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header>
 <h1>ROYAL X AI STUDIO</h1>
-<p>PRIVATE AI FILM PRODUCTION PLATFORM</p>
+<p>PRIVATE AI FILM PRODUCTION STUDIO</p>
 </header>
 <main>
 <h2>Production Dashboard</h2>
 <div class="grid">
-<div class="card"><h3>Character Lab</h3><p>Create 3D characters</p><button>Open</button></div>
-<div class="card"><h3>World Builder</h3><p>Create cartoon worlds</p><button>Open</button></div>
-<div class="card"><h3>Animation Studio</h3><p>Character animation</p><button>Open</button></div>
-<div class="card"><h3>VFX Studio</h3><p>Cinematic visual effects</p><button>Open</button></div>
-<div class="card"><h3>Virtual Camera</h3><p>Camera and scenes</p><button>Open</button></div>
-<div class="card"><h3>Film Editor</h3><p>Movie production</p><button>Open</button></div>
+
+<div class="card">
+<h3>Character Lab</h3>
+<p>Create character profiles and designs.</p>
+<a href="character-lab.html">Open Character Creator</a>
+</div>
+
+<div class="card">
+<h3>Character Library</h3>
+<p>Save and manage your characters.</p>
+<a href="character-library.html">Open Character Library</a>
+</div>
+
+<div class="card">
+<h3>World Builder</h3>
+<p>Create movie environments.</p>
+<a href="#">Coming Soon</a>
+</div>
+
+<div class="card">
+<h3>Animation Studio</h3>
+<p>Character movement and lip-sync.</p>
+<a href="#">Coming Soon</a>
+</div>
+
+<div class="card">
+<h3>VFX Studio</h3>
+<p>Cinematic visual effects.</p>
+<a href="#">Coming Soon</a>
+</div>
+
+<div class="card">
+<h3>Virtual Camera</h3>
+<p>Camera movement and scenes.</p>
+<a href="#">Coming Soon</a>
+</div>
+
+<div class="card">
+<h3>Film Editor</h3>
+<p>Combine scenes into movies.</p>
+<a href="#">Coming Soon</a>
+</div>
+
 </div>
 </main>
 <footer>ROYAL X AI STUDIO © 2026</footer>
