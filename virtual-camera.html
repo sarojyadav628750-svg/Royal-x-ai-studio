@@ -1,0 +1,144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL X - Virtual Camera</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;padding:20px}
+h1{color:#d4af37;text-align:center}
+.box{max-width:550px;margin:auto;background:#181818;padding:20px;border:1px solid #d4af37;border-radius:12px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
+button{width:100%;padding:13px;background:#d4af37;border:0;border-radius:6px;font-weight:bold;margin-top:10px}
+.card{background:#292929;padding:14px;margin-top:12px;border-radius:8px}
+a{color:#e5c45c}
+</style>
+</head>
+<body>
+<h1>ROYAL X AI STUDIO</h1>
+<div class="box">
+<h2>📷 VIRTUAL CAMERA STUDIO</h2>
+<p>Plan cinematic camera shots for your movie.</p>
+
+<label>Shot Name</label>
+<input id="shot" placeholder="Example: Chintu Hero Entry">
+
+<label>Camera Angle</label>
+<select id="angle">
+<option>Wide Shot</option>
+<option>Medium Shot</option>
+<option>Close-up</option>
+<option>Extreme Close-up</option>
+<option>Low Angle</option>
+<option>High Angle</option>
+<option>Over the Shoulder</option>
+<option>Aerial Shot</option>
+</select>
+
+<label>Camera Movement</label>
+<select id="movement">
+<option>Static</option>
+<option>Pan</option>
+<option>Tilt</option>
+<option>Zoom In</option>
+<option>Zoom Out</option>
+<option>Tracking Shot</option>
+<option>Orbit Shot</option>
+<option>Crane Shot</option>
+</select>
+
+<label>Lens Type</label>
+<select id="lens">
+<option>24mm Wide</option>
+<option>35mm Cinematic</option>
+<option>50mm Standard</option>
+<option>85mm Portrait</option>
+<option>100mm Telephoto</option>
+</select>
+
+<label>Focus</label>
+<select id="focus">
+<option>Character Focus</option>
+<option>Background Focus</option>
+<option>Deep Focus</option>
+<option>Shallow Depth of Field</option>
+</select>
+
+<label>Scene Description</label>
+<textarea id="scene" placeholder="Describe the camera shot..."></textarea>
+
+<button onclick="saveShot()">SAVE CAMERA SHOT</button>
+<p id="status"></p>
+
+<h2>MY CAMERA SHOTS</h2>
+<div id="shots"></div>
+<p><a href="index.html">← Back to Dashboard</a></p>
+</div>
+
+<script>
+function getShots(){
+try{return JSON.parse(localStorage.getItem("royalXCamera")||"[]")}
+catch(e){return []}
+}
+
+function saveShot(){
+let name=document.getElementById("shot").value.trim();
+if(!name){alert("Enter shot name");return;}
+
+let shots=getShots();
+shots.push({
+id:Date.now(),
+name:name,
+angle:document.getElementById("angle").value,
+movement:document.getElementById("movement").value,
+lens:document.getElementById("lens").value,
+focus:document.getElementById("focus").value,
+scene:document.getElementById("scene").value
+});
+
+try{
+localStorage.setItem("royalXCamera",JSON.stringify(shots));
+document.getElementById("status").textContent="Camera shot saved successfully!";
+document.getElementById("shot").value="";
+document.getElementById("scene").value="";
+showShots();
+}catch(e){
+document.getElementById("status").textContent="Storage full. Try again.";
+}
+}
+
+function showShots(){
+let list=document.getElementById("shots");
+list.innerHTML="";
+let shots=getShots();
+if(!shots.length){list.textContent="No camera shots yet.";return;}
+
+shots.forEach((s,i)=>{
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("h3");
+title.textContent=s.name;
+let info=document.createElement("p");
+info.textContent=s.angle+" | "+s.movement+" | "+s.lens;
+let focus=document.createElement("p");
+focus.textContent="Focus: "+s.focus;
+let scene=document.createElement("p");
+scene.textContent="Scene: "+(s.scene||"None");
+let del=document.createElement("button");
+del.textContent="DELETE SHOT";
+del.onclick=()=>{
+if(confirm("Delete this shot?")){
+shots.splice(i,1);
+localStorage.setItem("royalXCamera",JSON.stringify(shots));
+showShots();
+}
+};
+card.append(title,info,focus,scene,del);
+list.appendChild(card);
+});
+}
+showShots();
+</script>
+</body>
+</html>
