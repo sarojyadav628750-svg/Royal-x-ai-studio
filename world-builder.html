@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL X - World Builder</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;padding:20px}
+h1{color:#d4af37;text-align:center}
+.box{max-width:550px;margin:auto;background:#181818;padding:20px;border:1px solid #d4af37;border-radius:12px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
+button{width:100%;padding:13px;background:#d4af37;border:0;border-radius:6px;font-weight:bold;margin-top:10px}
+.card{background:#292929;padding:14px;margin-top:12px;border-radius:8px}
+a{color:#e5c45c}
+</style>
+</head>
+<body>
+<h1>ROYAL X AI STUDIO</h1>
+<div class="box">
+<h2>🌍 3D WORLD BUILDER</h2>
+<p>Create and save movie locations.</p>
+
+<input id="worldName" placeholder="Location Name">
+<select id="worldType">
+<option>Cartoon City</option>
+<option>Village</option>
+<option>Forest</option>
+<option>Superhero City</option>
+<option>Fantasy World</option>
+<option>School</option>
+<option>Studio</option>
+</select>
+
+<select id="worldStyle">
+<option>Low Poly 3D</option>
+<option>Realistic 3D</option>
+<option>Pixar-like Cartoon</option>
+<option>Fantasy Cinematic</option>
+</select>
+
+<select id="lighting">
+<option>Day</option>
+<option>Night</option>
+<option>Sunset</option>
+<option>Rainy</option>
+</select>
+
+<textarea id="description" placeholder="Describe your movie location..."></textarea>
+
+<button onclick="saveWorld()">SAVE LOCATION</button>
+<p id="status"></p>
+
+<h2>MY WORLDS</h2>
+<div id="worldList"></div>
+<p><a href="index.html">← Back to Dashboard</a></p>
+</div>
+
+<script>
+function getWorlds(){
+try{return JSON.parse(localStorage.getItem("royalXWorlds")||"[]")}
+catch(e){return []}
+}
+function saveWorld(){
+let name=document.getElementById("worldName").value.trim();
+if(!name){alert("Enter location name");return}
+let worlds=getWorlds();
+worlds.push({
+id:Date.now(),
+name:name,
+type:document.getElementById("worldType").value,
+style:document.getElementById("worldStyle").value,
+lighting:document.getElementById("lighting").value,
+description:document.getElementById("description").value
+});
+try{
+localStorage.setItem("royalXWorlds",JSON.stringify(worlds));
+document.getElementById("status").textContent="Location saved successfully!";
+document.getElementById("worldName").value="";
+document.getElementById("description").value="";
+showWorlds();
+}catch(e){
+document.getElementById("status").textContent="Storage full. Try again.";
+}
+}
+function showWorlds(){
+let worlds=getWorlds();
+let list=document.getElementById("worldList");
+list.innerHTML="";
+if(!worlds.length){list.textContent="No locations saved yet.";return}
+worlds.forEach((w,i)=>{
+let card=document.createElement("div");
+card.className="card";
+let heading=document.createElement("h3");
+heading.textContent=w.name;
+let info=document.createElement("p");
+info.textContent=w.type+" | "+w.style+" | "+w.lighting;
+let desc=document.createElement("p");
+desc.textContent=w.description;
+let del=document.createElement("button");
+del.textContent="DELETE";
+del.onclick=()=>{
+if(confirm("Delete this location?")){
+worlds.splice(i,1);
+localStorage.setItem("royalXWorlds",JSON.stringify(worlds));
+showWorlds();
+}
+};
+card.append(heading,info,desc,del);
+list.appendChild(card);
+});
+}
+showWorlds();
+</script>
+</body>
+</html>
