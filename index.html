@@ -6,55 +6,78 @@
 <title>ROYAL X AI STUDIO 👑</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
-body{background:#000;color:#fff;padding:15px}
-.top{display:flex;justify-content:space-between;align-items:center;padding:10px 0}
-.logo{font-size:22px;font-weight:900;color:#FFD700}
+body{background:#000;color:#fff;padding:15px;padding-bottom:80px}
+.logo{font-size:24px;font-weight:900;color:#FFD700}
 .logo span{color:#fff}
-.btn{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:12px 20px;border:none;border-radius:25px;font-weight:800;width:100%;margin:10px 0;font-size:16px}
+.btn{background:linear-gradient(45deg,#FFD700,#FFA500);color:#000;padding:12px;border:none;border-radius:25px;font-weight:800;width:100%;margin:10px 0;font-size:16px}
 .card{background:#111;border:1px solid #333;border-radius:15px;padding:15px;margin:10px 0}
-.card h3{color:#FFD700}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
-.dept{background:#1a1a1a;border:1px solid #FFD700;border-radius:15px;padding:18px 10px;text-align:center;font-size:14px}
-.dept b{display:block;font-size:22px;margin-bottom:5px}
+.dept{background:#1a1a1a;border:1px solid #FFD700;border-radius:15px;padding:18px 10px;text-align:center;cursor:pointer}
+.dept b{display:block;font-size:22px}
 input,textarea,select{width:100%;padding:12px;margin:8px 0;background:#222;border:1px solid #444;color:#fff;border-radius:10px}
 .project{background:#1a1a1a;padding:12px;border-radius:12px;margin:8px 0;border-left:4px solid #FFD700}
+.hidden{display:none}
+.char-card{background:#1a1a1a;border:2px solid #FFD700;border-radius:15px;padding:15px;margin:10px 0;text-align:center}
 </style>
 </head>
 <body>
-<div class="top"><div class="logo">ROYAL <span>X</span> 👑</div><div>⭐ Owner</div></div>
-<p style="color:#aaa">Welcome Back, Saroj! Apni Movie Banao.</p>
+<div style="display:flex;justify-content:space-between"><div class="logo">ROYAL <span>X</span> 👑</div><div>⭐ Owner</div></div>
+<p style="color:#aaa;margin-top:5px">Welcome Back, Saroj! Apni Movie Banao.</p>
 
+<!-- HOME -->
+<div id="home">
 <h3 style="margin:15px 0 5px">🎬 New Movie Project</h3>
 <div class="card">
 <input id="movieName" placeholder="Movie Ka Naam - Ex: Brain Vs Fruit War">
-<textarea id="story" rows="3" placeholder="Story Yaha Likho..."></textarea>
-<select id="type"><option>3D Cartoon Movie</option><option>Superhero Movie</option><option>Shorts - 8 Scene</option><option>Trailer</option></select>
 <button class="btn" onclick="createProject()">+ PROJECT BANAO</button>
 </div>
-
 <h3>🏛️ AI Departments</h3>
 <div class="grid">
-<div class="dept" onclick="openDept('Character Lab')"><b>🧑</b>Character Lab</div>
-<div class="dept" onclick="openDept('World Builder')"><b>🌍</b>World Builder</div>
-<div class="dept" onclick="openDept('Animation')"><b>🎭</b>Animation</div>
-<div class="dept" onclick="openDept('VFX Studio')"><b>⚡</b>VFX Studio</div>
-<div class="dept" onclick="openDept('Camera')"><b>📷</b>Virtual Camera</div>
-<div class="dept" onclick="openDept('Film Editor')"><b>✂️</b>Film Editor</div>
+<div class="dept" onclick="openLab()"><b>🧑</b>Character Lab</div>
+<div class="dept"><b>🌍</b>World Builder</div>
+<div class="dept"><b>🎭</b>Animation</div>
+<div class="dept"><b>⚡</b>VFX Studio</div>
+<div class="dept"><b>📷</b>Virtual Camera</div>
+<div class="dept"><b>✂️</b>Film Editor</div>
+</div>
+<h3 style="margin:15px 0 5px">📂 Mere Projects</h3>
+<div id="projects"><div class="project"><b>Brain Vs Fruit War - Part 1</b><br><small>Status: Editing • 8 Scenes</small></div></div>
+<div id="charList"></div>
 </div>
 
-<h3 style="margin:15px 0 5px">📂 Mere Projects</h3>
-<div id="projects"><div class="project"><b>Brain Vs Fruit War - Part 1</b><br><small>Status: Editing • 8 Scenes • 60 Sec</small></div></div>
+<!-- CHARACTER LAB -->
+<div id="lab" class="hidden">
+<button class="btn" onclick="goHome()">⬅️ Wapas Dashboard</button>
+<h2 style="color:#FFD700;margin:10px 0">🧑 CHARACTER LAB</h2>
+<div class="card">
+<input id="charName" placeholder="Character Ka Naam - Ex: Super Brain">
+<input id="charPower" placeholder="Power - Ex: Mind Blast, Super Fast">
+<select id="charType"><option>🦸 Hero</option><option>😈 Villain</option><option>😂 Comedy</option></select>
+<textarea id="charLook" rows="3" placeholder="Dikhne me kaisa hai? Ex: Pink Brain, Black Jacket, Gold Crown"></textarea>
+<button class="btn" onclick="saveChar()">💾 CHARACTER SAVE KARO</button>
+</div>
+<div id="savedChars"></div>
+</div>
 
 <script>
+let chars=[];
+function openLab(){document.getElementById('home').classList.add('hidden');document.getElementById('lab').classList.remove('hidden');}
+function goHome(){document.getElementById('lab').classList.add('hidden');document.getElementById('home').classList.remove('hidden');}
 function createProject(){
 let n=document.getElementById('movieName').value;
-if(!n){alert('Pehle Movie Ka Naam Likho Bhai!');return;}
-let div=document.createElement('div');div.className='project';
-div.innerHTML='<b>'+n+'</b><br><small>Status: Script Ready • Team Assigned</small>';
-document.getElementById('projects').appendChild(div);
-alert('👑 Royal X Studio: '+n+' Ban Gaya!');
-}
-function openDept(name){alert(name+' - Abhi isme AI Connect karenge! Next Step me.');}
+if(!n){alert('Pehle Movie Ka Naam Likho!');return;}
+let d=document.createElement('div');d.className='project';d.innerHTML='<b>'+n+'</b><br><small>Status: Script Ready</small>';
+document.getElementById('projects').appendChild(d);alert('👑 '+n+' Ban Gaya!');}
+function saveChar(){
+let n=document.getElementById('charName').value;
+let p=document.getElementById('charPower').value;
+let t=document.getElementById('charType').value;
+let l=document.getElementById('charLook').value;
+if(!n){alert('Naam to Likho Bhai!');return;}
+let d=document.createElement('div');d.className='char-card';
+d.innerHTML='<h3>👑 '+n+'</h3><p>'+t+'</p><p>⚡ Power: '+p+'</p><p>👀 Look: '+l+'</p><p style="color:#00FF00">✅ SAVED IN STUDIO</p>';
+document.getElementById('savedChars').appendChild(d);
+alert('Character Save Ho Gaya!');}
 </script>
 </body>
 </html>
