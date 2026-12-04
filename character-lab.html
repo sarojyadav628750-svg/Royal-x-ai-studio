@@ -2,83 +2,101 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ROYAL X Character Lab</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL X AI STUDIO - Character Lab</title>
 <style>
-body{margin:0;background:#080808;color:#fff;font-family:Arial;padding:20px}
+body{background:#080808;color:white;font-family:Arial;padding:20px}
 h1{color:#d4af37;text-align:center}
-.card{background:#171717;border:1px solid #8b7028;border-radius:12px;padding:18px;max-width:600px;margin:auto}
-input,select,textarea{width:100%;box-sizing:border-box;margin:8px 0 14px;padding:12px;background:#292929;color:white;border:1px solid #555;border-radius:7px}
-button{background:#d4af37;color:#111;border:0;padding:13px;border-radius:7px;font-weight:bold;width:100%;margin-top:10px}
-a{color:#e5c45b}
-label{color:#e5c45b}
-#message{color:#8ee7a0}
+.box{max-width:500px;margin:auto;background:#171717;padding:20px;border:1px solid #d4af37;border-radius:12px}
+input,textarea,select{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
+button{width:100%;padding:14px;background:#d4af37;border:0;border-radius:6px;font-weight:bold;margin-top:12px}
+a{color:#e6c45b}
+#preview{max-width:100%;max-height:220px;display:none;margin:12px auto}
 </style>
 </head>
 <body>
 <h1>ROYAL X AI STUDIO</h1>
-<div class="card">
+<div class="box">
 <h2>CHARACTER LAB</h2>
-<label>Character Name</label>
-<input id="name" placeholder="Enter character name">
-<label>Character Type</label>
+<input id="name" placeholder="Character Name">
 <select id="type">
-<option>3D Cartoon</option>
-<option>Cinematic Realistic</option>
-<option>Anime</option>
-<option>Fantasy</option>
-<option>Superhero</option>
+<option value="3D Cartoon">3D Cartoon</option>
+<option value="Realistic">Realistic</option>
+<option value="Anime">Anime</option>
+<option value="Superhero">Superhero</option>
 </select>
-<label>Gender</label>
-<select id="gender">
-<option>Male</option><option>Female</option><option>Other</option>
-</select>
-<label>Age</label>
-<input id="age" placeholder="Character age">
-<label>Appearance and Clothing</label>
-<textarea id="look" placeholder="Face, hair, clothes, colors..."></textarea>
-<label>Personality</label>
-<textarea id="personality" placeholder="Brave, funny, intelligent..."></textarea>
-<label>Special Powers</label>
-<textarea id="powers" placeholder="Character powers (optional)"></textarea>
-<label>Character Reference Photo</label>
-<input id="photo" type="file" accept="image/*">
-<button onclick="saveCharacter()">SAVE CHARACTER TO LIBRARY</button>
-<p id="message"></p>
-<p><a href="character-library.html">OPEN CHARACTER LIBRARY →</a></p>
-<a href="index.html">← Dashboard</a>
+<input id="gender" placeholder="Gender">
+<input id="age" placeholder="Age">
+<textarea id="appearance" placeholder="Appearance and Clothing"></textarea>
+<textarea id="personality" placeholder="Personality"></textarea>
+<textarea id="powers" placeholder="Special Powers"></textarea>
+
+<label>Reference Photo (Maximum 1.5 MB)</label>
+<input type="file" id="photo" accept="image/*">
+<img id="preview" alt="Photo preview">
+
+<button id="save">SAVE CHARACTER TO LIBRARY</button>
+<p id="status"></p>
+<a href="character-library.html">OPEN CHARACTER LIBRARY →</a>
 </div>
+
 <script>
-function saveCharacter(){
-const name=document.getElementById('name').value.trim();
-if(!name){alert('Please enter character name');return;}
-const file=document.getElementById('photo').files[0];
-if(file && file.size>1500000){alert('Photo must be smaller than 1.5 MB');return;}
-const character={
-id:Date.now(),
-name:name,
-type:document.getElementById('type').value,
-gender:document.getElementById('gender').value,
-age:document.getElementById('age').value,
-look:document.getElementById('look').value,
-personality:document.getElementById('personality').value,
-powers:document.getElementById('powers').value,
-photo:''
-};
-function finish(){
-try{
-const list=JSON.parse(localStorage.getItem('royalXCharacters')||'[]');
-list.push(character);
-localStorage.setItem('royalXCharacters',JSON.stringify(list));
-document.getElementById('message').textContent='Character saved successfully!';
-}catch(e){alert('Storage full. Try a smaller photo.');}
-}
-if(file){
-const reader=new FileReader();
-reader.onload=()=>{character.photo=reader.result;finish();};
-reader.readAsDataURL(file);
-}else{finish();}
-}
+let photoData = "";
+
+document.getElementById("photo").addEventListener("change", function(){
+ const file = this.files[0];
+ photoData = "";
+ const preview = document.getElementById("preview");
+
+ if(!file){preview.style.display="none";return;}
+
+ if(file.size > 1.5*1024*1024){
+   alert("Photo must be smaller than 1.5 MB");
+   this.value="";
+   preview.style.display="none";
+   return;
+ }
+
+ const reader = new FileReader();
+ reader.onload = function(e){
+   photoData = e.target.result;
+   preview.src = photoData;
+   preview.style.display="block";
+ };
+ reader.readAsDataURL(file);
+});
+
+document.getElementById("save").addEventListener("click",function(){
+ const name = document.getElementById("name").value.trim();
+ if(!name){alert("Please enter Character Name");return;}
+
+ if(document.getElementById("photo").files.length && !photoData){
+   alert("Please wait for photo to load");
+   return;
+ }
+
+ try{
+   let characters = JSON.parse(localStorage.getItem("royalXCharacters") || "[]");
+   if(!Array.isArray(characters)) characters=[];
+
+   characters.push({
+     id: Date.now(),
+     name:name,
+     type:document.getElementById("type").value,
+     gender:document.getElementById("gender").value,
+     age:document.getElementById("age").value,
+     appearance:document.getElementById("appearance").value,
+     personality:document.getElementById("personality").value,
+     powers:document.getElementById("powers").value,
+     image:photoData
+   });
+
+   localStorage.setItem("royalXCharacters",JSON.stringify(characters));
+   document.getElementById("status").textContent="Character saved successfully!";
+ }catch(error){
+   document.getElementById("status").textContent="Storage full or save error. Try a smaller photo.";
+ }
+});
 </script>
 </body>
 </html>
