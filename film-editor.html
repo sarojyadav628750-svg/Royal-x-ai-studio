@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL X AI STUDIO - Film Editor</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#090909;color:white;font-family:Arial,sans-serif}
+.container{max-width:750px;margin:auto}
+h1{color:#d4af37;text-align:center}
+h2{color:#d4af37}
+.card{background:#181818;padding:18px;border:1px solid #55451c;border-radius:12px;margin:15px 0}
+label{display:block;margin-top:12px;color:#ddd}
+input,textarea,select{width:100%;padding:12px;margin-top:6px;background:#292929;color:white;border:1px solid #555;border-radius:7px}
+button{padding:12px 18px;margin-top:15px;background:#d4af37;color:black;border:0;border-radius:7px;font-weight:bold}
+.project{background:#292929;padding:12px;border-radius:8px;margin-top:10px}
+small{color:#aaa}
+a{color:#d4af37}
+</style>
+</head>
+<body>
+<div class="container">
+<h1>ROYAL X AI STUDIO</h1>
+<p style="text-align:center">FILM EDITOR – PROJECT PLANNER</p>
+
+<div class="card">
+<h2>Create Film Project</h2>
+
+<label>Project Name</label>
+<input id="project" placeholder="Example: Chintu The Superhero">
+
+<label>Scene Name</label>
+<input id="scene" placeholder="Example: Hero Entry">
+
+<label>Video Clip (select file)</label>
+<input id="video" type="file" accept="video/*">
+
+<label>Audio / Music (select file)</label>
+<input id="audio" type="file" accept="audio/*">
+
+<label>Clip Duration (seconds)</label>
+<input id="duration" type="number" placeholder="10">
+
+<label>Subtitles / Dialogue</label>
+<textarea id="subtitle" rows="3" placeholder="Enter dialogue here"></textarea>
+
+<label>Video Resolution</label>
+<select id="resolution">
+<option>1080p</option>
+<option>720p</option>
+<option>4K</option>
+</select>
+
+<label>Aspect Ratio</label>
+<select id="ratio">
+<option>16:9 YouTube</option>
+<option>9:16 Shorts</option>
+<option>1:1 Square</option>
+<option>2.35:1 Cinematic</option>
+</select>
+
+<label>Frame Rate</label>
+<select id="fps">
+<option>24 FPS</option>
+<option>30 FPS</option>
+<option>60 FPS</option>
+</select>
+
+<button onclick="saveProject()">SAVE PROJECT PLAN</button>
+</div>
+
+<div class="card">
+<h2>My Film Projects</h2>
+<div id="projects">No projects saved yet.</div>
+</div>
+
+<p><a href="index.html">← Back to Dashboard</a></p>
+<small>Note: This version saves editing plans only. Actual video editing and rendering will be added in a later development stage.</small>
+</div>
+
+<script>
+function getProjects(){
+return JSON.parse(localStorage.getItem("royalXFilmProjects")||"[]");
+}
+
+function saveProject(){
+const project=document.getElementById("project").value.trim();
+const scene=document.getElementById("scene").value.trim();
+
+if(!project||!scene){
+alert("Project Name aur Scene Name bharo.");
+return;
+}
+
+const data={
+id:Date.now(),
+project,
+scene,
+video:document.getElementById("video").files[0]?.name||"Not selected",
+audio:document.getElementById("audio").files[0]?.name||"Not selected",
+duration:document.getElementById("duration").value,
+subtitle:document.getElementById("subtitle").value,
+resolution:document.getElementById("resolution").value,
+ratio:document.getElementById("ratio").value,
+fps:document.getElementById("fps").value
+};
+
+const projects=getProjects();
+projects.push(data);
+localStorage.setItem("royalXFilmProjects",JSON.stringify(projects));
+alert("Film project plan saved!");
+document.getElementById("project").value="";
+document.getElementById("scene").value="";
+showProjects();
+}
+
+function deleteProject(id){
+const projects=getProjects().filter(p=>p.id!==id);
+localStorage.setItem("royalXFilmProjects",JSON.stringify(projects));
+showProjects();
+}
+
+function showProjects(){
+const projects=getProjects();
+const box=document.getElementById("projects");
+
+if(!projects.length){
+box.innerHTML="No projects saved yet.";
+return;
+}
+
+box.innerHTML=projects.map(p=>`
+<div class="project">
+<h3>${escapeHTML(p.project)}</h3>
+<b>Scene:</b> ${escapeHTML(p.scene)}<br>
+<b>Video:</b> ${escapeHTML(p.video)}<br>
+<b>Audio:</b> ${escapeHTML(p.audio)}<br>
+<b>Duration:</b> ${escapeHTML(p.duration||"Not set")} sec<br>
+<b>Resolution:</b> ${escapeHTML(p.resolution)}<br>
+<b>Ratio:</b> ${escapeHTML(p.ratio)}<br>
+<b>FPS:</b> ${escapeHTML(p.fps)}<br>
+<b>Dialogue:</b> ${escapeHTML(p.subtitle)}
+<br><button onclick="deleteProject(${p.id})">DELETE</button>
+</div>`).join("");
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+showProjects();
+</script>
+</body>
+</html>
