@@ -1,0 +1,149 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ROYAL X - Animation Studio</title>
+<style>
+body{background:#080808;color:white;font-family:Arial;padding:20px}
+h1{color:#d4af37;text-align:center}
+.box{max-width:550px;margin:auto;background:#181818;padding:20px;border:1px solid #d4af37;border-radius:12px}
+input,select,textarea{width:100%;box-sizing:border-box;padding:12px;margin:8px 0;background:#292929;color:white;border:1px solid #555;border-radius:6px}
+button{width:100%;padding:13px;background:#d4af37;border:0;border-radius:6px;font-weight:bold;margin-top:10px}
+.card{background:#292929;padding:14px;margin-top:12px;border-radius:8px}
+a{color:#e5c45c}
+</style>
+</head>
+<body>
+<h1>ROYAL X AI STUDIO</h1>
+<div class="box">
+<h2>🎬 ANIMATION STUDIO</h2>
+<p>Create animation plans for your movie characters.</p>
+
+<label>Select Character</label>
+<select id="character">
+<option value="">Choose Character</option>
+</select>
+
+<label>Animation Type</label>
+<select id="animation">
+<option>Walking</option>
+<option>Running</option>
+<option>Talking</option>
+<option>Standing</option>
+<option>Fighting - Cinematic</option>
+<option>Flying</option>
+<option>Facial Expression</option>
+</select>
+
+<label>Facial Expression</label>
+<select id="expression">
+<option>Normal</option>
+<option>Happy</option>
+<option>Sad</option>
+<option>Angry</option>
+<option>Surprised</option>
+</select>
+
+<label>Dialogue</label>
+<textarea id="dialogue" placeholder="Write character dialogue..."></textarea>
+
+<label>Scene Description</label>
+<textarea id="scene" placeholder="Describe the scene and character movement..."></textarea>
+
+<button onclick="saveAnimation()">SAVE ANIMATION PLAN</button>
+<p id="status"></p>
+
+<h2>MY ANIMATION PLANS</h2>
+<div id="plans"></div>
+<p><a href="index.html">← Back to Dashboard</a></p>
+</div>
+
+<script>
+function getCharacters(){
+try{return JSON.parse(localStorage.getItem("royalXCharacters")||"[]")}
+catch(e){return []}
+}
+
+function loadCharacters(){
+let select=document.getElementById("character");
+getCharacters().forEach(c=>{
+let option=document.createElement("option");
+option.value=c.id;
+option.textContent=c.name;
+select.appendChild(option);
+});
+}
+
+function getPlans(){
+try{return JSON.parse(localStorage.getItem("royalXAnimations")||"[]")}
+catch(e){return []}
+}
+
+function saveAnimation(){
+let characterId=document.getElementById("character").value;
+if(!characterId){alert("Please select a character");return;}
+
+let characters=getCharacters();
+let character=characters.find(c=>String(c.id)===String(characterId));
+if(!character){alert("Character not found");return;}
+
+let plans=getPlans();
+plans.push({
+id:Date.now(),
+characterId:character.id,
+characterName:character.name,
+animation:document.getElementById("animation").value,
+expression:document.getElementById("expression").value,
+dialogue:document.getElementById("dialogue").value,
+scene:document.getElementById("scene").value
+});
+
+try{
+localStorage.setItem("royalXAnimations",JSON.stringify(plans));
+document.getElementById("status").textContent="Animation plan saved successfully!";
+document.getElementById("dialogue").value="";
+document.getElementById("scene").value="";
+showPlans();
+}catch(e){
+document.getElementById("status").textContent="Storage full. Please try again.";
+}
+}
+
+function showPlans(){
+let list=document.getElementById("plans");
+list.innerHTML="";
+let plans=getPlans();
+if(!plans.length){list.textContent="No animation plans yet.";return;}
+
+plans.forEach((p,i)=>{
+let card=document.createElement("div");
+card.className="card";
+let title=document.createElement("h3");
+title.textContent=p.characterName+" - "+p.animation;
+let info=document.createElement("p");
+info.textContent="Expression: "+p.expression;
+let dialogue=document.createElement("p");
+dialogue.textContent="Dialogue: "+(p.dialogue||"None");
+let scene=document.createElement("p");
+scene.textContent="Scene: "+(p.scene||"None");
+let del=document.createElement("button");
+del.textContent="DELETE PLAN";
+del.onclick=()=>{
+if(confirm("Delete this plan?")){
+plans.splice(i,1);
+localStorage.setItem("royalXAnimations",JSON.stringify(plans));
+showPlans();
+}
+};
+card.append(title,info,dialogue,scene,del);
+list.appendChild(card);
+});
+}
+
+loadCharacters();
+showPlans();
+</script>
+</body>
+</html>
