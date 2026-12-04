@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROYAL X BRAIN — Video AI</title>
+<style>
+:root{--gold:#d8b44a;--bg:#090b10;--panel:#151923;--muted:#aab2c1;--line:#343b49}
+*{box-sizing:border-box}body{margin:0;background:linear-gradient(140deg,#090b10,#171321);color:#f5f6fa;font-family:Arial,sans-serif;padding:16px}
+main{max-width:900px;margin:auto}header{text-align:center;padding:22px 8px}h1{color:var(--gold);margin:4px 0;font-size:clamp(27px,6vw,40px)}header p{color:var(--muted);margin:8px 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:18px;margin:14px 0}
+h2{font-size:19px;color:var(--gold);margin:0 0 14px}label{display:block;font-size:14px;color:#dce1ea;margin:12px 0 6px}
+input,select,textarea{width:100%;padding:12px;border-radius:9px;border:1px solid #4a5262;background:#0c1018;color:#fff;font:inherit}
+textarea{min-height:105px;resize:vertical}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button{border:0;border-radius:9px;background:var(--gold);color:#17130a;font-weight:bold;padding:12px 16px;cursor:pointer;margin:8px 6px 0 0}
+button.secondary{background:#2a3241;color:#fff;border:1px solid #4b566a}
+.small{font-size:12px;color:var(--muted);line-height:1.5}.scene{border:1px solid #3c4555;background:#10151f;border-radius:11px;padding:14px;margin:12px 0}.scene h3{margin:0 0 8px;color:#f2d27a}.scene pre{white-space:pre-wrap;overflow-wrap:anywhere;color:#dce2ed;font:14px/1.5 Arial}
+#status{color:#9fe3b0;min-height:20px}.toplink{color:var(--gold);text-decoration:none}
+</style>
+</head>
+<body><main>
+<header><h1>ROYAL X BRAIN</h1><p>VIDEO AI ASSISTANT · Hindi + English</p><p class="small">Build stories • Plan scenes • Keep character details consistent</p></header>
+<section class="panel"><h2>1. Create a video plan</h2>
+<label>Project / movie name</label><input id="project" value="CHINTU: THE BEGINNING">
+<div class="grid"><div><label>Video type</label><select id="kind"><option>3D Cartoon</option><option>Realistic Cinematic</option><option>VFX / Superhero</option><option>YouTube Shorts</option><option>Music Video</option><option>Documentary</option></select></div><div><label>Target duration</label><select id="duration"><option value="30">30 seconds</option><option value="60" selected>1 minute</option><option value="120">2 minutes</option><option value="300">5 minutes</option></select></div><div><label>Visual style</label><select id="style"><option>Cinematic, detailed, expressive</option><option>Family-friendly 3D animation</option><option>Photorealistic film look</option><option>Stylized anime-inspired</option></select></div></div>
+<label>Story (Hindi or English)</label><textarea id="story">Chintu is sleeping in his bedroom on a quiet morning. His alarm rings. He wakes up, looks toward the window and says: One day, I will do something the whole world remembers. A mysterious blue light appears in the sky.</textarea>
+<label>Main character details</label><textarea id="character">Chintu: young South Asian cartoon boy, expressive brown eyes, tousled dark hair, red hoodie, black T-shirt with “10 To Success”, backpack straps and black watch. Keep the same face, hair, outfit, accessories and proportions in every scene.</textarea>
+<button id="generate">Generate scene plan</button><button class="secondary" id="clear">Clear output</button><div id="status" role="status"></div></section>
+<section class="panel"><h2>2. Scene plan & generation prompts</h2><p class="small">These are prepared prompts and shot plans. This prototype does not render video; a video-generation service must be connected separately.</p><div id="output" class="small">Your scene plan will appear here.</div></section>
+<section class="panel"><h2>3. Teach ROYAL X BRAIN</h2><p class="small">Add project rules or character facts. They are saved only in this browser on this device.</p><label>New learning / rule</label><textarea id="lesson" placeholder="Example: Chintu always wears his red hoodie. Never change his hairstyle."></textarea><button id="saveLesson">Save learning</button><div id="lessons"></div></section>
+<section class="panel"><h2>Current capabilities</h2><p class="small">Version 1 is a local planning assistant: it organizes your story, creates scene prompts, and stores your corrections in this browser. It is not a trained foundation model and does not generate MP4 files. No paid API is connected.</p></section>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function getLessons(){try{return JSON.parse(localStorage.getItem('royalXBrainLessons')||'[]')}catch(e){return []}}
+function renderLessons(){const list=getLessons();$('lessons').innerHTML=list.length?list.map((x,i)=>'<div class="scene"><pre></pre><button class="secondary" data-del="'+i+'">Delete</button></div>').join(''):'<p class="small">No saved learnings yet.</p>';[...$('lessons').querySelectorAll('.scene pre')].forEach((el,i)=>el.textContent=list[i]);$('lessons').querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const a=getLessons();a.splice(Number(b.dataset.del),1);localStorage.setItem('royalXBrainLessons',JSON.stringify(a));renderLessons()})}
+function splitSentences(s){return s.replace(/\n+/g,' ').split(/(?<=[.!?।])\s+/).map(x=>x.trim()).filter(Boolean)}
+function generate(){const story=$('story').value.trim();if(!story){$('status').textContent='Please enter a story first.';return}
+const duration=Number($('duration').value),kind=$('kind').value,style=$('style').value,character=$('character').value.trim(),project=$('project').value.trim()||'Untitled project';
+const parts=splitSentences(story);const count=Math.max(1,Math.min(parts.length,Math.ceil(duration/15)));const chunks=Array.from({length:count},(_,i)=>parts.slice(Math.floor(i*parts.length/count),Math.floor((i+1)*parts.length/count)).join(' ')||parts[Math.min(i,parts.length-1)]);
+const per=duration/count;const learned=getLessons().join(' ');$('output').innerHTML='';
+chunks.forEach((chunk,i)=>{const start=Math.round(i*per),end=Math.round((i+1)*per);const prompt='Create a '+kind+' video shot for '+project+'. Scene '+(i+1)+': '+chunk+' Character continuity: '+character+(learned?' Additional project rules: '+learned:'')+' Visual direction: '+style+'. Smooth natural motion, clear subject, coherent lighting, cinematic composition. Maintain visual continuity with the previous shot. No subtitles or text unless requested.';
+const card=document.createElement('div');card.className='scene';const h=document.createElement('h3');h.textContent='Scene '+(i+1)+' · '+start+'–'+end+' sec';const desc=document.createElement('p');desc.textContent=chunk;const pre=document.createElement('pre');pre.textContent=prompt;const copy=document.createElement('button');copy.textContent='Copy scene prompt';copy.onclick=async()=>{try{await navigator.clipboard.writeText(prompt);$('status').textContent='Scene '+(i+1)+' prompt copied.'}catch(e){$('status').textContent='Select and copy the prompt manually.'}};card.append(h,desc,pre,copy);$('output').append(card)});
+$('status').textContent='Scene plan created. '+count+' scene(s). Video rendering is not started.'}
+$('generate').onclick=generate;$('clear').onclick=()=>{$('output').textContent='Your scene plan will appear here.';$('status').textContent='Output cleared.'};
+$('saveLesson').onclick=()=>{const v=$('lesson').value.trim();if(!v)return;const a=getLessons();a.push(v);localStorage.setItem('royalXBrainLessons',JSON.stringify(a));$('lesson').value='';renderLessons();$('status').textContent='Learning saved on this device.'};renderLessons();
+</script></body></html>
