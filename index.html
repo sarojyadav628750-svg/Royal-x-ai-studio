@@ -112,6 +112,16 @@ function delChar(i){chars.splice(i,1);saveAll();renderAll();}
 function delMovie(i){movies.splice(i,1);saveAll();renderAll();}
 function delWorld(i){worlds.splice(i,1);saveAll();renderAll();}
 renderAll();
+</script><script>
+document.addEventListener('click', function(e){
+  let card = e.target.closest('div');
+  if(card && card.innerText.includes('Meri nayi movie')){
+    alert('Movie Khul Gayi: Meri nayi movie\n\nAb isme Scenes banayenge!');
+  }
+  if(card && card.innerText.includes('Brain Vs Fruit War')){
+    alert('Movie Khul Gayi: Brain Vs Fruit War\n\nHero: Super Brain\nVillain: Fruit King\n8 Scenes Ready Hai!');
+  }
+});
 </script>
 </body>
 </html>
